@@ -3,7 +3,7 @@ FROM php:8.2-apache
 RUN apt-get update && apt-get install -y \
     libpng-dev libjpeg-dev libfreetype6-dev libzip-dev zip unzip git \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) mysqli pdo pdo_mysql gd zip \
+    && docker-php-ext-install -j$(nproc) mysqli pdo pdo_mysql gd zip bcmath \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
