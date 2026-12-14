@@ -6,7 +6,8 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-enable imagick \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) mysqli pdo pdo_mysql gd zip bcmath \
-    && a2enmod rewrite headers \
+    && a2enmod rewrite headers setenvif \
+    && echo 'SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on' >> /etc/apache2/apache2.conf \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
